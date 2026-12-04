@@ -1,6 +1,10 @@
 import os
+from pathlib import Path
 from core.batch_processor import analyze_and_report
 from manual_testing.documenter import PermutationDocumenter
+
+# Repository root, so bundled data is found regardless of the working directory
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 def run_permutation_tests():
     """Run the synthetic operator-permutation test suite and write its report."""
@@ -34,7 +38,7 @@ def baselineTest():
     # ==========================================
     # CONFIGURATION: Edit these variables as needed
     # ==========================================
-    TARGET_DATA_PATH = "data/stress_tests/"     # Folder containing your CSV/XES files
+    TARGET_DATA_PATH = str(REPO_ROOT / "03_data" / "synthetic_stress_corpus")     # Folder containing your CSV/XES files
     REPORT_OUTPUT_DIR = "output/xesTest/"                 # Where the Markdown files will be saved
     IMAGE_OUTPUT_DIR = "output/batch_images/xesTest"    # Where the Graphviz PNGs will be saved
     
